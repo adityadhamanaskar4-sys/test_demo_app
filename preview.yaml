@@ -1,0 +1,7 @@
+version: 1
+project: demo-app
+compose_file: docker-compose.yml
+ingress:
+  service: app
+  port: 80
+  healthcheck_path: /healthz
