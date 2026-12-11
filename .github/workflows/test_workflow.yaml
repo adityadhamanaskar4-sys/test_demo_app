@@ -1,0 +1,10 @@
+name: test workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: atlas
+    steps:
+      - name: echo
+        run: echo "Hello World"
