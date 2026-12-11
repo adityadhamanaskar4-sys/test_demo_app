@@ -11,6 +11,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Detect host LAN IP
+        id: host
+        run: echo "domain=$(hostname -I | awk '{print $1}').sslip.io" >> "$GITHUB_OUTPUT"
+
       - uses: ./.github/actions/prview
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          domain: ${{ steps.host.outputs.domain }}
