@@ -6,7 +6,7 @@ const app = express();
 const port = process.env.PORT || 5000;
 const mongoUri = process.env.MONGO_URI || "mongodb://mongo:27017/mern_demo";
 
-app.use(express.json());
+app.use(express.json({ strict: false }));
 
 app.get("/healthz", (req, res) => {
   if (mongoose.connection.readyState === 1) {
@@ -28,8 +28,8 @@ app.get("/api/tasks", async (req, res, next) => {
 app.post("/api/tasks", async (req, res, next) => {
   try {
     const task = await Task.create({
-      title: req.body.title,
-      prTag: req.body.prTag,
+      title: req.body?.title,
+      prTag: req.body?.prTag,
     });
     res.status(201).json(task);
   } catch (error) {
@@ -42,9 +42,10 @@ app.post("/api/tasks", async (req, res, next) => {
 
 app.patch("/api/tasks/:id", async (req, res, next) => {
   const updates = {};
+  const body = req.body ?? {};
   for (const field of ["title", "completed", "prTag"]) {
-    if (Object.hasOwn(req.body, field)) {
-      updates[field] = req.body[field];
+    if (Object.hasOwn(body, field)) {
+      updates[field] = body[field];
     }
   }
 
@@ -86,11 +87,15 @@ app.use((error, req, res, next) => {
 });
 
 async function start() {
-  try {
-    await mongoose.connect(mongoUri);
-    console.log("Connected to MongoDB");
-  } catch (error) {
-    console.error("Could not connect to MongoDB:", error.message);
+  while (true) {
+    try {
+      await mongoose.connect(mongoUri);
+      console.log("Connected to MongoDB");
+      break;
+    } catch (error) {
+      console.error("Could not connect to MongoDB:", error.message);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
   }
 
   app.listen(port, () => {
