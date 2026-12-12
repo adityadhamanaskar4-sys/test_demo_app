@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #242a24;
+  background: #f5f7f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.page-shell { width: min(100% - 48px, 760px); margin: 0 auto; }
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e4e9e1;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #28332a; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.5px; }
+.brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: white; background: #4a7056; font-family: "Playfair Display", serif; font-size: 19px; font-style: italic; }
+.health-pill { display: flex; align-items: center; gap: 8px; border: 1px solid #e5e9e2; background: #fff; padding: 8px 12px; border-radius: 20px; color: #667064; font-size: 11px; }
+.health-dot { width: 7px; height: 7px; border-radius: 50%; background: #c6a755; }
+.health-connected .health-dot { background: #55a16b; box-shadow: 0 0 0 3px #e6f2e7; }
+.health-unavailable .health-dot { background: #d06b5e; }
+
+.intro { padding: 65px 0 44px; }
+.eyebrow { display: flex; align-items: center; gap: 8px; color: #718071; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+.eyebrow span { width: 6px; height: 6px; background: #8ca78d; border-radius: 50%; }
+h1 { margin: 22px 0 15px; font-size: clamp(48px, 8vw, 72px); font-weight: 500; line-height: .99; letter-spacing: -4px; }
+h1 em { color: #58765b; font-family: "Playfair Display", serif; font-weight: 500; }
+.intro-copy { max-width: 380px; margin: 0; color: #7a8378; font-size: 14px; line-height: 1.7; }
+.environment-banner { display: flex; align-items: center; gap: 13px; margin-top: 30px; padding: 14px 16px; border: 1px solid #e2e9df; border-radius: 8px; background: #edf2eb; }
+.banner-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #507058; background: #dce8da; font-size: 16px; }
+.environment-banner strong, .environment-banner small { display: block; }
+.environment-banner strong { margin-bottom: 3px; font-size: 12px; font-weight: 600; }
+.environment-banner small { color: #768174; font-size: 11px; }
+.banner-arrow { margin-left: auto; color: #849282; font-size: 15px; }
+
+.tracker { overflow: hidden; border: 1px solid #e4e9e2; border-radius: 10px; background: #fff; box-shadow: 0 12px 35px #26342808; }
+.tracker-heading { display: flex; align-items: end; justify-content: space-between; padding: 27px 28px 20px; }
+.section-label { margin: 0 0 9px; color: #9aa399; font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .1em; }
+h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.5px; }
+h2 span { margin-left: 5px; color: #a0a99e; font-family: "DM Mono", monospace; font-size: 11px; font-weight: 400; vertical-align: 2px; }
+.completion { margin: 0 0 2px; color: #8c958a; font-size: 11px; }
+.add-form { display: flex; align-items: center; gap: 11px; margin: 0 28px 18px; padding: 7px 7px 7px 14px; border: 1px solid #e5e9e3; border-radius: 7px; background: #fbfcfa; }
+.input-plus { color: #8b9b88; font-size: 21px; line-height: 1; }
+.add-form input { flex: 1; min-width: 0; padding: 8px 0; border: 0; outline: 0; color: #29312a; background: transparent; font-size: 12px; }
+.add-form input::placeholder { color: #a2aaa0; }
+.add-form button { padding: 9px 13px; border: 0; border-radius: 5px; color: white; background: #4e7055; font-size: 11px; transition: background .2s; }
+.add-form button:hover:not(:disabled) { background: #3d5d45; }
+.add-form button:disabled { cursor: not-allowed; opacity: .48; }
+.add-form button span { margin-left: 9px; }
+.error-message { margin: 0 28px 14px; color: #a23d32; font-size: 12px; }
+.task-list { padding: 0 28px; }
+.task-row { display: flex; align-items: center; min-height: 56px; gap: 13px; border-top: 1px solid #eef0ed; }
+.check-button { display: grid; flex: 0 0 17px; width: 17px; height: 17px; place-items: center; padding: 0; border: 1px solid #cdd5cb; border-radius: 50%; color: #fff; background: white; font-size: 10px; }
+.task-done .check-button { border-color: #709174; background: #709174; }
+.task-number { color: #a9b0a7; font-family: "DM Mono", monospace; font-size: 9px; }
+.task-title { flex: 1; color: #424a42; font-size: 12px; }
+.task-done .task-title { color: #a2a99f; text-decoration: line-through; }
+.task-tag { padding: 4px 7px; border-radius: 4px; color: #668068; background: #eff4ed; font-family: "DM Mono", monospace; font-size: 9px; }
+.delete-button { width: 25px; height: 25px; border: 0; border-radius: 5px; color: #a4aca2; background: transparent; font-size: 18px; opacity: .55; }
+.delete-button:hover { color: #a23d32; background: #fbefec; opacity: 1; }
+.empty-state { padding: 31px 0; text-align: center; }
+.empty-icon { color: #829883; font-size: 20px; }
+.empty-state p { margin: 7px 0 3px; font-size: 13px; }
+.empty-state small { color: #929b90; font-size: 11px; }
+.tracker-footer { display: flex; justify-content: space-between; margin-top: 2px; padding: 16px 28px; border-top: 1px solid #eef0ed; color: #a0a79e; font-size: 10px; }
+.tracker-footer span:last-child { font-family: "DM Mono", monospace; font-size: 8px; letter-spacing: .06em; }
+.tracker-footer b { margin-left: 4px; color: #6d8b6e; font-size: 10px; }
+.page-note { padding: 25px 0 35px; color: #a1a99e; text-align: center; font-size: 10px; }
+
+@media (max-width: 540px) {
+  .page-shell { width: min(100% - 32px, 760px); }
+  .intro { padding: 50px 0 33px; }
+  h1 { letter-spacing: -3px; }
+  .tracker-heading { padding: 22px 18px 17px; }
+  .completion { max-width: 95px; text-align: right; line-height: 1.5; }
+  .add-form { margin-right: 18px; margin-left: 18px; }
+  .task-list { padding: 0 18px; }
+  .tracker-footer { padding-right: 18px; padding-left: 18px; }
+  .tracker-footer span:last-child { font-size: 7px; }
+  .task-row { gap: 9px; }
+}

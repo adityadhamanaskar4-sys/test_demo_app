@@ -1,7 +1,9 @@
 version: 1
-project: demo-app
+project: mern-demo-app
 compose_file: docker-compose.yml
 ingress:
-  service: app
+  service: client
   port: 80
   healthcheck_path: /healthz
+hooks:
+  post_deploy: "docker compose -p {{project}} exec -T server npm run db:seed"

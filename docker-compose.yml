@@ -1,6 +1,20 @@
 services:
-  app:
-    build: .
-    container_name: demo-app
+  client:
+    build: ./client
     ports:
-      - "3000:80"
+      - "5173:80"
+    depends_on:
+      - server
+  server:
+    build: ./server
+    environment:
+      MONGO_URI: mongodb://mongo:27017/mern_demo
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
