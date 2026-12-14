@@ -195,6 +195,7 @@ export default function App() {
       </section>
 
       <p className="page-note">A simple stack, made for making things happen.</p>
+      <p className="page-note">This is for demonstration purposes only.</p>
     </main>
   );
 }
