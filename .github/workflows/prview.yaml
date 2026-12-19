@@ -19,3 +19,6 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           domain: ${{ steps.host.outputs.domain }}
+          auth-mode: none
+          require-label-for-forks: "safe-to-preview"
+          allow-post-deploy-hooks: true

@@ -56,7 +56,7 @@ runs:
       run: |
         prview comment --pr "$PR_NUM" --repo "$REPO" --status "Building..." --sha "$SHA"
 
-        DEPLOY_ARGS=(--pr "$PR_NUM" --sha "$SHA" --branch "$BRANCH" --repo "$REPO" --notify)
+        DEPLOY_ARGS=(--pr "$PR_NUM" --sha "$SHA" --branch "$BRANCH" --repo "$REPO" --notify --allow-hooks)
         if [[ -n "$DOMAIN" ]]; then
           DEPLOY_ARGS+=(--domain "$DOMAIN")
         fi
